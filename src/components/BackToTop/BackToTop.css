@@ -1,0 +1,53 @@
+.totop {
+  position: fixed;
+  bottom: 22px;
+  inset-inline-start: 22px;
+  z-index: 50;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--salmon);
+  color: var(--deep-wine);
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255, 250, 244, 0.35);
+  box-shadow: 0 10px 26px rgba(46, 8, 24, 0.35);
+  opacity: 0;
+  transform: translateY(18px) scale(0.75);
+  pointer-events: none;
+  transition:
+    opacity 0.3s ease,
+    transform 0.4s var(--ease-spring),
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.totop.is-visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.totop:hover {
+  background: var(--burgundy-2);
+  color: var(--ivory);
+  transform: translateY(-3px);
+}
+
+.totop svg {
+  animation: arrowBob 1.8s ease-in-out infinite;
+}
+
+@keyframes arrowBob {
+  0%, 100% { transform: translateY(1px); }
+  50% { transform: translateY(-2px); }
+}
+
+@media (max-width: 560px) {
+  .totop {
+    bottom: 14px;
+    inset-inline-start: 14px;
+    width: 38px;
+    height: 38px;
+  }
+}

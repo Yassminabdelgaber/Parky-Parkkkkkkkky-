@@ -1,0 +1,310 @@
+/* ============================================================================
+   PARKY PARTNER PAGE — Hero Banner + Onboarding Timeline
+   ============================================================================ */
+
+.pp__hero {
+  position: relative;
+  color: #fff;
+  overflow: hidden;
+  padding: clamp(34px, 4vw, 56px) 0 clamp(44px, 5vw, 72px);
+  background: var(--deep-wine);
+  isolation: isolate;
+  min-height: clamp(500px, 48vw, 720px);
+  display: flex;
+  align-items: stretch;
+}
+
+.pp__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: -2;
+  animation: ppZoom 22s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+/* Keep the phone on the left unmirrored; darken the right text side smoothly */
+.pp__shade {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(46, 8, 24, 0.06) 0%, rgba(46, 8, 24, 0.34) 46%, rgba(46, 8, 24, 0.78) 100%),
+    linear-gradient(180deg, rgba(46, 8, 24, 0.16), rgba(46, 8, 24, 0.24));
+}
+
+@keyframes ppZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+
+.pp__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pp__crumbs {
+  display: flex;
+  gap: 8px;
+  font-size: 13px;
+  color: rgba(248, 233, 221, 0.85);
+  animation: fadeUp 0.55s ease both;
+}
+
+.pp__crumbs a:hover {
+  color: var(--salmon);
+}
+
+.pp__hero-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  flex: 1;
+  min-height: 380px;
+}
+
+/* Place copy over the dark burgundy wave area on the right in both languages
+   so the phone artwork on the left stays crisp and unflipped. */
+.pp__copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-self: end;
+  width: min(48%, 560px);
+  gap: 16px;
+  text-align: start;
+}
+
+[dir="rtl"] .pp__copy {
+  justify-self: start;
+}
+
+.pp__badge {
+  background: rgba(58, 11, 29, 0.68);
+  color: var(--salmon);
+  border: 1px solid rgba(242, 164, 141, 0.36);
+  backdrop-filter: blur(8px);
+  animation: fadeUp 0.55s ease 0.08s both;
+}
+
+.pp__copy h1 {
+  font-size: clamp(32px, 4.2vw, 58px);
+  font-weight: 800;
+  line-height: 1.18;
+  background: linear-gradient(100deg, #fff, var(--gold-soft) 55%, var(--salmon));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: fadeUp 0.7s ease 0.16s both;
+}
+
+.pp__copy p {
+  max-width: 520px;
+  font-size: clamp(15.5px, 1.4vw, 19px);
+  line-height: 1.85;
+  color: rgba(253, 246, 238, 0.92);
+  text-shadow: 0 3px 16px rgba(46, 8, 24, 0.55);
+  animation: fadeUp 0.7s ease 0.28s both;
+}
+
+/* ---------- Steps Timeline ---------- */
+.pp__steps {
+  position: relative;
+  background: var(--ivory);
+  padding: clamp(56px, 8vw, 96px) 0;
+}
+
+.pp__steps h2 {
+  text-align: center;
+  font-size: clamp(28px, 3.8vw, 44px);
+  font-weight: 800;
+  color: var(--burgundy);
+  margin-bottom: clamp(30px, 5vw, 54px);
+}
+
+.pp__list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pp__line {
+  position: absolute;
+  top: 38px;
+  inset-inline: 12.5%;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--warm-beige);
+}
+
+.pp__line i {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--rose-gold), var(--rose));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 1.2s var(--ease-out) 0.2s;
+}
+
+.pp__line.is-visible i {
+  transform: scaleX(1);
+}
+
+[dir="ltr"] .pp__line i {
+  transform-origin: left;
+}
+
+.pp__step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  transition: transform 0.3s var(--ease-out);
+}
+
+.pp__step:hover {
+  transform: translateY(-6px);
+}
+
+.pp__ic {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 10px;
+  border-radius: 24px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--rose), var(--burgundy-2));
+  box-shadow: 0 16px 34px rgba(58, 11, 29, 0.32);
+  transition: transform 0.35s var(--ease-spring);
+}
+
+.pp__step:hover .pp__ic {
+  transform: translateY(-6px) rotate(-5deg) scale(1.05);
+}
+
+.pp__ic em {
+  position: absolute;
+  top: -8px;
+  inset-inline-end: -8px;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-style: normal;
+  font-weight: 800;
+  font-size: 13.5px;
+  color: var(--deep-wine);
+  background: linear-gradient(135deg, var(--gold-soft), var(--salmon));
+  box-shadow: 0 6px 14px rgba(217, 138, 108, 0.45);
+}
+
+.pp__step b {
+  font-size: clamp(16.5px, 1.5vw, 20px);
+  color: var(--burgundy);
+}
+
+.pp__step small {
+  font-size: 14px;
+  color: var(--muted);
+  max-width: 210px;
+  line-height: 1.65;
+  transition: color 0.25s ease;
+}
+
+.pp__step:hover small {
+  color: var(--burgundy-2);
+}
+
+@media (max-width: 900px) {
+  .pp__hero {
+    min-height: 460px;
+  }
+  .pp__hero-layout {
+    min-height: 340px;
+  }
+  .pp__copy {
+    width: min(52%, 470px);
+  }
+}
+
+@media (max-width: 768px) {
+  .pp__list {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 32px;
+  }
+  .pp__line {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .pp__hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    padding: 0 0 32px;
+  }
+  .pp__bg {
+    position: relative;
+    inset: auto;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    animation: none;
+  }
+  .pp__shade {
+    display: none;
+  }
+  .pp__inner {
+    padding-top: 18px;
+  }
+  .pp__hero-layout {
+    display: block;
+    min-height: 0;
+  }
+  .pp__copy,
+  [dir="rtl"] .pp__copy {
+    width: 100%;
+    max-width: none;
+    justify-self: stretch;
+    gap: 12px;
+  }
+  .pp__copy p {
+    max-width: 100%;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 520px) {
+  .pp__list {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp__bg,
+  .pp__line i {
+    animation: none;
+    transform: none;
+  }
+  .pp__line i {
+    transform: scaleX(1);
+  }
+}

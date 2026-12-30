@@ -1,0 +1,403 @@
+/* ============================================================================
+   PARKY PARTNER REGISTRATION FORM + INTERACTIVE MAP PICKER
+   ============================================================================ */
+
+.join {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(56px, 7vw, 92px) 0;
+  background:
+    radial-gradient(ellipse at 12% 18%, rgba(143, 39, 87, 0.08), transparent 36%),
+    linear-gradient(135deg, var(--warm-cream), var(--ivory));
+}
+
+.join__inner {
+  display: grid;
+  grid-template-columns: 0.86fr 1.14fr;
+  align-items: start;
+  gap: clamp(28px, 4.5vw, 56px);
+}
+
+.join__eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--rose);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.join__text h2 {
+  font-size: clamp(26px, 3.2vw, 38px);
+  line-height: 1.25;
+  color: var(--burgundy);
+  margin-bottom: 12px;
+}
+
+.join__text p {
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--muted);
+  max-width: 400px;
+}
+
+/* ---------- Form Card ---------- */
+.join__card {
+  background: var(--card-bg);
+  border: 1px solid var(--surface-border);
+  border-radius: 22px;
+  padding: clamp(22px, 3vw, 32px);
+  box-shadow: 0 20px 55px rgba(58, 11, 29, 0.09);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.join__card:hover {
+  border-color: rgba(143, 39, 87, 0.22);
+  box-shadow: 0 24px 62px rgba(58, 11, 29, 0.12);
+}
+
+.join__card-head h3 {
+  font-size: 21px;
+  color: var(--burgundy);
+}
+
+.join__lead {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.join__group {
+  border: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.join__group legend {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--burgundy-2);
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--warm-beige);
+  width: 100%;
+  margin-bottom: 4px;
+}
+
+.join__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 12px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field--full {
+  grid-column: 1 / -1;
+}
+
+.field label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 44px;
+  font-family: inherit;
+  font-size: 13.5px;
+  color: var(--ink);
+  background: var(--warm-cream);
+  border: 1.5px solid var(--warm-beige);
+  border-radius: 10px;
+  padding: 10px 12px;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input::placeholder {
+  color: #a38990;
+}
+
+.field input:hover,
+.field select:hover {
+  background: #fff;
+}
+
+.field input:focus,
+.field select:focus {
+  background: #fff;
+  border-color: var(--rose);
+  box-shadow: 0 0 0 3px rgba(143, 39, 87, 0.14);
+}
+
+.field--error input,
+.field--error select {
+  border-color: var(--status-danger);
+  background: #fff7f8;
+}
+
+.field__error {
+  color: var(--status-danger);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ---------- Address Picker ---------- */
+.address-picker {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.address-picker input {
+  min-width: 0;
+  flex: 1;
+}
+
+.address-picker__button {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--burgundy-2);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.address-picker__button:hover {
+  background: var(--rose);
+  transform: translateY(-1px);
+}
+
+.address-picker__button span {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.address-picker__coords {
+  display: block;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+/* ---------- Submit & Status ---------- */
+.join__submit {
+  min-height: 48px;
+  font-size: 15px;
+}
+
+.join__submit.is-sent {
+  background: #d8f2e4;
+  color: #165938;
+  box-shadow: none;
+}
+
+.join__note {
+  font-size: 12.5px;
+  line-height: 1.7;
+  color: var(--muted);
+  text-align: center;
+}
+
+.join__note.is-status {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--warm-cream);
+  color: var(--burgundy);
+  font-weight: 600;
+}
+
+.join__note.is-error {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fdecef;
+  color: var(--status-danger);
+  font-weight: 600;
+}
+
+/* ---------- Map Modal ---------- */
+.map-picker__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(46, 8, 24, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+.map-picker {
+  width: min(720px, 100%);
+  max-height: min(92vh, 840px);
+  overflow: auto;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--warm-beige);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.35);
+  color: var(--ink);
+}
+
+.map-picker__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.map-picker__head h3 {
+  font-size: 18px;
+  color: var(--burgundy);
+}
+
+.map-picker__head p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+.map-picker__close {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  border-radius: 50%;
+  background: var(--warm-cream);
+  color: var(--burgundy);
+  font-size: 22px;
+  line-height: 1;
+}
+
+.map-picker__close:hover {
+  background: var(--warm-beige);
+}
+
+.map-picker__search {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.map-picker__search input {
+  min-width: 0;
+  flex: 1;
+  border: 1px solid var(--warm-beige);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fff;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.map-picker__search button {
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--burgundy-2);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.map-picker__map {
+  height: min(46vh, 410px);
+  min-height: 250px;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--warm-cream);
+}
+
+.map-picker__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.map-picker__locate {
+  color: var(--rose);
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.map-picker__error {
+  color: var(--status-danger);
+  font-size: 12.5px;
+  margin-top: 8px;
+}
+
+.map-picker__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--warm-beige);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 900px) {
+  .join__inner {
+    grid-template-columns: 1fr;
+  }
+  .join__text p {
+    max-width: none;
+  }
+}
+
+@media (max-width: 580px) {
+  .join {
+    padding: 42px 0;
+  }
+  .join__card {
+    padding: 20px 16px;
+  }
+  .join__grid {
+    grid-template-columns: 1fr;
+  }
+  .field--full {
+    grid-column: auto;
+  }
+  .address-picker {
+    flex-direction: column;
+  }
+  .address-picker__button {
+    width: 100%;
+    min-height: 44px;
+  }
+  .map-picker {
+    padding: 14px;
+  }
+  .map-picker__search {
+    flex-direction: column;
+  }
+  .map-picker__meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

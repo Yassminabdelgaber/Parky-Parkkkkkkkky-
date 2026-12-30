@@ -1,0 +1,279 @@
+/* ============================================================================
+   PARKY ABOUT SECTION — Direction-aware photography & editorial copy
+   ============================================================================ */
+
+.about-parky {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(540px, 48vw, 720px);
+  padding: clamp(72px, 8vw, 112px) 0;
+  overflow: hidden;
+  color: #fff;
+  background: var(--deep-wine);
+}
+
+.about-parky__background {
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.02);
+  animation: aboutBgDrift 22s ease-in-out infinite alternate;
+}
+
+.about-parky--ltr .about-parky__background {
+  transform: scaleX(-1) scale(1.02);
+}
+
+.about-parky__overlay {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(46, 8, 24, 0.04) 0%, rgba(46, 8, 24, 0.14) 42%, rgba(46, 8, 24, 0.68) 100%),
+    linear-gradient(0deg, rgba(46, 8, 24, 0.36), transparent 48%);
+}
+
+.about-parky--ltr .about-parky__overlay {
+  background:
+    linear-gradient(90deg, rgba(46, 8, 24, 0.68) 0%, rgba(46, 8, 24, 0.14) 58%, rgba(46, 8, 24, 0.04) 100%),
+    linear-gradient(0deg, rgba(46, 8, 24, 0.36), transparent 48%);
+}
+
+.about-parky__inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: inherit;
+}
+
+.about-parky__copy {
+  position: relative;
+  z-index: 2;
+  width: min(560px, 48%);
+  text-align: start;
+}
+
+.about-parky__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--salmon);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.about-parky__eyebrow i {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--rose-gold), var(--rose));
+}
+
+.about-parky h2 {
+  margin: 16px 0 14px;
+  color: #fff;
+  font-size: clamp(32px, 4vw, 54px);
+  font-weight: 800;
+  line-height: 1.18;
+  text-shadow: 0 4px 28px rgba(46, 8, 24, 0.55);
+}
+
+.about-parky h2 em {
+  color: var(--salmon);
+  font-style: normal;
+  text-shadow: 0 0 26px rgba(242, 164, 141, 0.32);
+}
+
+.about-parky__copy > p {
+  max-width: 500px;
+  color: rgba(253, 246, 238, 0.92);
+  font-size: clamp(14.5px, 1.2vw, 17px);
+  line-height: 1.9;
+  text-shadow: 0 2px 14px rgba(46, 8, 24, 0.8);
+}
+
+.about-parky__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.about-parky__actions .btn span {
+  font-size: 17px;
+  transition: transform 0.25s ease;
+}
+
+.about-parky__actions .btn:hover span {
+  transform: translate(3px, -3px);
+}
+
+.about-parky__proof {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  color: var(--warm-cream);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-shadow: 0 2px 12px rgba(46, 8, 24, 0.8);
+}
+
+.about-parky__proof-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--status-ok);
+  box-shadow: 0 0 0 5px var(--status-ok-bg), 0 0 16px rgba(92, 200, 148, 0.65);
+}
+
+.about-parky__ambient {
+  position: absolute;
+  z-index: -1;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.2;
+  pointer-events: none;
+  animation: aboutAmbient 12s ease-in-out infinite alternate;
+}
+
+.about-parky__ambient--one {
+  top: -180px;
+  inset-inline-end: 10%;
+  background: var(--rose);
+}
+
+.about-parky__ambient--two {
+  bottom: -210px;
+  inset-inline-start: 14%;
+  background: var(--rose-gold);
+  animation-delay: -5s;
+}
+
+.about-parky__edge {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(143, 39, 87, 0.7), rgba(242, 164, 141, 0.75), transparent);
+}
+
+@keyframes aboutBgDrift {
+  from { scale: 1; }
+  to { scale: 1.05; }
+}
+
+@keyframes aboutAmbient {
+  from { transform: translate3d(-16px, 0, 0) scale(0.92); }
+  to { transform: translate3d(20px, 22px, 0) scale(1.1); }
+}
+
+@media (max-width: 900px) {
+  .about-parky {
+    min-height: 560px;
+  }
+  .about-parky__copy {
+    width: min(520px, 60%);
+  }
+  .about-parky__overlay {
+    background:
+      linear-gradient(90deg, rgba(46, 8, 24, 0.08), rgba(46, 8, 24, 0.3) 34%, rgba(46, 8, 24, 0.84) 100%),
+      linear-gradient(0deg, rgba(46, 8, 24, 0.32), transparent 48%);
+  }
+  .about-parky--ltr .about-parky__overlay {
+    background:
+      linear-gradient(90deg, rgba(46, 8, 24, 0.84), rgba(46, 8, 24, 0.3) 66%, rgba(46, 8, 24, 0.08)),
+      linear-gradient(0deg, rgba(46, 8, 24, 0.32), transparent 48%);
+  }
+}
+
+@media (max-width: 640px) {
+  .about-parky {
+    align-items: flex-end;
+    min-height: 0;
+    height: min(740px, 175vw);
+    padding: 0 0 32px;
+  }
+  .about-parky__background,
+  .about-parky--ltr .about-parky__background {
+    object-position: 34% center;
+    transform: none;
+    animation: none;
+  }
+  .about-parky__overlay,
+  .about-parky--ltr .about-parky__overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(46, 8, 24, 0.02) 0%,
+      rgba(46, 8, 24, 0.12) 32%,
+      rgba(46, 8, 24, 0.68) 60%,
+      rgba(46, 8, 24, 0.96) 100%
+    );
+  }
+  .about-parky__inner {
+    align-items: flex-end;
+  }
+  .about-parky__copy {
+    width: 100%;
+    max-width: 560px;
+  }
+  .about-parky h2 {
+    margin: 12px 0 10px;
+    font-size: clamp(28px, 8vw, 40px);
+  }
+  .about-parky__copy > p {
+    font-size: 13.5px;
+    line-height: 1.75;
+  }
+  .about-parky__actions {
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .about-parky__actions .btn {
+    flex: 1 1 145px;
+    white-space: normal;
+    text-align: center;
+    padding: 12px 14px;
+    font-size: 13px;
+  }
+  .about-parky__proof {
+    margin-top: 14px;
+    font-size: 11.5px;
+  }
+  .about-parky__ambient {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .about-parky {
+    height: 700px;
+    padding-bottom: 24px;
+  }
+  .about-parky__actions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+  .about-parky__actions .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-parky__background,
+  .about-parky__ambient {
+    animation: none;
+  }
+}

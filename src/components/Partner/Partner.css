@@ -1,0 +1,258 @@
+/* ============================================================================
+   PARKY PARTNER CTA BANNER — Cinematic Garage Showcase + Dual CTAs
+   ============================================================================ */
+
+.pt {
+  position: relative;
+  background: var(--burgundy);
+  padding: clamp(56px, 8vw, 108px) 0;
+  color: #fff;
+  overflow: hidden;
+}
+
+.pt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 16% 14%, rgba(143, 39, 87, 0.34), transparent 46%),
+    radial-gradient(circle at 88% 88%, rgba(217, 138, 108, 0.16), transparent 44%);
+  pointer-events: none;
+}
+
+.pt .container {
+  position: relative;
+}
+
+.pt__photo {
+  position: relative;
+  aspect-ratio: 2.25 / 1;
+  min-height: 430px;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 34px 90px rgba(10, 2, 6, 0.55), 0 0 60px rgba(143, 39, 87, 0.22);
+  transition: box-shadow 0.45s ease, border-color 0.45s ease;
+}
+
+.pt__photo:hover {
+  border-color: rgba(242, 164, 141, 0.5);
+  box-shadow: 0 40px 100px rgba(10, 2, 6, 0.62), 0 0 80px rgba(217, 138, 108, 0.22);
+}
+
+.pt__frame {
+  position: absolute;
+  inset: -42px 0;
+  transform: translateY(var(--py, 0px));
+  will-change: transform;
+}
+
+.pt__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  user-select: none;
+  transition: transform 0.9s var(--ease-out), filter 0.7s ease;
+}
+
+.pt__photo:hover .pt__frame img {
+  transform: scale(1.035);
+  filter: saturate(1.06);
+}
+
+.pt__shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(46, 8, 24, 0.96) 0%, rgba(46, 8, 24, 0.58) 48%, rgba(46, 8, 24, 0.14) 100%),
+    linear-gradient(to right, rgba(46, 8, 24, 0.88) 0%, rgba(46, 8, 24, 0.5) 45%, transparent 78%);
+}
+
+[dir="rtl"] .pt__shade {
+  background:
+    linear-gradient(to top, rgba(46, 8, 24, 0.96) 0%, rgba(46, 8, 24, 0.58) 48%, rgba(46, 8, 24, 0.14) 100%),
+    linear-gradient(to left, rgba(46, 8, 24, 0.88) 0%, rgba(46, 8, 24, 0.5) 45%, transparent 78%);
+}
+
+.pt__copy {
+  position: absolute;
+  inset-inline-start: clamp(22px, 4vw, 56px);
+  bottom: clamp(22px, 3.6vw, 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  width: min(64%, 720px);
+  text-align: start;
+}
+
+.pt__copy h2 {
+  font-size: clamp(28px, 4.4vw, 56px);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.pt__copy h2 span {
+  background: linear-gradient(100deg, var(--gold-soft), var(--salmon) 52%, var(--rose-gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.pt__perks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pt__perks li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: clamp(12.5px, 1.15vw, 14.5px);
+  font-weight: 600;
+  background: rgba(46, 8, 24, 0.66);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(8px);
+}
+
+.pt__perks svg {
+  color: var(--salmon);
+}
+
+.pt__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.pt__action {
+  min-width: 186px;
+  min-height: 52px;
+  border-radius: 14px;
+}
+
+.pt__action--guard {
+  border-color: rgba(242, 164, 141, 0.45);
+  background: rgba(58, 11, 29, 0.68);
+}
+
+.pt__action--guard:hover:not(:disabled) {
+  background: rgba(143, 39, 87, 0.78);
+  border-color: var(--salmon);
+}
+
+.pt__chip {
+  position: absolute;
+  top: 22px;
+  inset-inline-end: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: rgba(22, 68, 48, 0.76);
+  border: 1px solid var(--status-ok-border);
+  color: #a9f0cb;
+  font-weight: 700;
+  font-size: 13px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 24px rgba(92, 200, 148, 0.28);
+  animation: floatY 5s ease-in-out infinite;
+}
+
+.pt__chip::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 1px solid rgba(92, 200, 148, 0.45);
+  animation: chipRadar 2.8s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes chipRadar {
+  0% { transform: scale(0.98); opacity: 0.7; }
+  100% { transform: scale(1.16); opacity: 0; }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@media (max-width: 900px) {
+  .pt__photo {
+    aspect-ratio: 4 / 4.4;
+    min-height: 460px;
+  }
+  .pt__frame img {
+    object-position: 38% center;
+  }
+  .pt__copy {
+    width: auto;
+    max-width: calc(100% - 44px);
+    inset-inline: 22px;
+  }
+  .pt__actions {
+    width: 100%;
+  }
+  .pt__action {
+    flex: 1 1 200px;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .pt {
+    padding: 48px 0;
+  }
+  .pt__photo {
+    aspect-ratio: auto;
+    min-height: 470px;
+    border-radius: 22px;
+  }
+  .pt__copy {
+    inset-inline: 18px;
+    bottom: 20px;
+    max-width: calc(100% - 36px);
+    gap: 14px;
+  }
+  .pt__perks {
+    gap: 8px;
+  }
+  .pt__perks li {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+  .pt__actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .pt__action {
+    width: 100%;
+    flex: none;
+    min-height: 48px;
+  }
+  .pt__chip {
+    top: 14px;
+    inset-inline-end: 14px;
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt__chip,
+  .pt__chip::after {
+    animation: none;
+  }
+  .pt__photo:hover .pt__frame img {
+    transform: none;
+  }
+}

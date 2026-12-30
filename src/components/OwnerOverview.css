@@ -1,0 +1,525 @@
+/* ============================================================================
+   PARKY OWNER OVERVIEW — Smart Features & Interactive Onboarding Steps
+   ============================================================================ */
+
+.owner-intro,
+.owner-steps {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(72px, 8.5vw, 114px) 0;
+  color: #fff;
+}
+
+/* ---------- Smart Features Section ---------- */
+.owner-intro {
+  background:
+    radial-gradient(ellipse at 82% 4%, rgba(143, 39, 87, 0.34), transparent 40%),
+    radial-gradient(ellipse at 12% 94%, rgba(217, 138, 108, 0.12), transparent 36%),
+    linear-gradient(132deg, var(--deep-wine) 0%, var(--burgundy) 52%, var(--deep-wine) 100%);
+}
+
+.owner-intro::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.12;
+  background-image:
+    linear-gradient(rgba(248, 233, 221, 0.14) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(248, 233, 221, 0.14) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent);
+}
+
+.owner-intro::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline-end: -160px;
+  top: -240px;
+  width: 500px;
+  aspect-ratio: 1;
+  border: 1px solid rgba(242, 164, 141, 0.15);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 42px rgba(242, 164, 141, 0.03),
+    0 0 0 90px rgba(143, 39, 87, 0.03);
+}
+
+.owner-intro__ambient {
+  position: absolute;
+  z-index: -1;
+  width: 380px;
+  height: 380px;
+  inset-inline-start: -180px;
+  bottom: -240px;
+  border-radius: 50%;
+  background: var(--rose);
+  filter: blur(120px);
+  opacity: 0.22;
+  animation: ownerAmbient 11s ease-in-out infinite alternate;
+}
+
+.owner-intro__heading {
+  max-width: 760px;
+  margin: 0 auto clamp(32px, 4.2vw, 50px);
+  text-align: center;
+}
+
+.owner-intro h2,
+.owner-steps h2 {
+  margin: 14px 0;
+  color: #fff;
+  font-size: clamp(30px, 4.1vw, 52px);
+  line-height: 1.16;
+  font-weight: 800;
+}
+
+.owner-intro h2 em {
+  color: var(--salmon);
+  font-style: normal;
+  text-shadow: 0 0 28px rgba(242, 164, 141, 0.28);
+}
+
+.owner-intro__heading > p,
+.owner-steps__heading > p {
+  max-width: 660px;
+  margin: 0 auto;
+  color: rgba(248, 233, 221, 0.8);
+  line-height: 1.85;
+  font-size: 16px;
+}
+
+.owner-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  perspective: 1200px;
+}
+
+.owner-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 256px;
+  padding: 24px 22px 28px;
+  border: 1px solid rgba(242, 164, 141, 0.18);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(145deg, rgba(255, 250, 244, 0.1), rgba(255, 250, 244, 0.03) 65%),
+    rgba(58, 11, 29, 0.56);
+  box-shadow: 0 22px 50px rgba(10, 2, 6, 0.26), inset 0 1px 0 rgba(255, 250, 244, 0.1);
+  backdrop-filter: blur(14px);
+  transform-style: preserve-3d;
+  transition:
+    transform 0.4s var(--ease-out),
+    border-color 0.3s ease,
+    box-shadow 0.35s ease,
+    background 0.35s ease;
+}
+
+.owner-card::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1px;
+  background: radial-gradient(circle at var(--mx, 82%) var(--my, 14%), rgba(242, 164, 141, 0.24), transparent 48%);
+  opacity: 0.55;
+  transition: opacity 0.35s ease;
+}
+
+.owner-card:hover {
+  transform: translateY(-8px) rotateX(2deg);
+  border-color: rgba(242, 164, 141, 0.52);
+  background:
+    linear-gradient(145deg, rgba(143, 39, 87, 0.32), rgba(255, 250, 244, 0.05)),
+    rgba(58, 11, 29, 0.65);
+  box-shadow:
+    0 28px 64px rgba(10, 2, 6, 0.36),
+    0 0 26px rgba(217, 138, 108, 0.14),
+    inset 0 1px 0 rgba(255, 250, 244, 0.16);
+}
+
+.owner-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+
+.owner-card__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(242, 164, 141, 0.2), rgba(143, 39, 87, 0.35));
+  border: 1px solid rgba(242, 164, 141, 0.32);
+  color: var(--salmon);
+  transition: transform 0.35s var(--ease-out), background 0.3s ease;
+}
+
+.owner-card:hover .owner-card__icon {
+  transform: translateY(-2px) rotate(-6deg) scale(1.06);
+  background: linear-gradient(135deg, var(--salmon), var(--rose-gold));
+  color: var(--deep-wine);
+}
+
+.owner-card__number {
+  color: rgba(248, 233, 221, 0.42);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.owner-card h3 {
+  color: #fff;
+  font-size: 18.5px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.owner-card p {
+  color: rgba(248, 233, 221, 0.78);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.owner-card__shine {
+  position: absolute;
+  top: -70%;
+  inset-inline-start: -40%;
+  width: 34%;
+  height: 240%;
+  background: linear-gradient(90deg, transparent, rgba(255, 250, 244, 0.11), transparent);
+  transform: rotate(24deg);
+  transition: inset-inline-start 0.8s ease;
+  pointer-events: none;
+}
+
+.owner-card:hover .owner-card__shine {
+  inset-inline-start: 125%;
+}
+
+.owner-card__bottom-line {
+  position: absolute;
+  inset-inline: 24px;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--rose), var(--salmon), transparent);
+  transform: scaleX(0.18);
+  transform-origin: center;
+  opacity: 0.55;
+  transition: transform 0.35s var(--ease-out), opacity 0.35s ease;
+}
+
+.owner-card:hover .owner-card__bottom-line {
+  transform: scaleX(1);
+  opacity: 1;
+}
+
+/* ---------- How It Works Section ---------- */
+.owner-steps {
+  background: var(--deep-wine);
+}
+
+.owner-steps__photo {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background-image: url("/about-garage.webp");
+  background-size: cover;
+  background-position: center 58%;
+  opacity: 0.34;
+  transform: scale(1.03);
+  animation: garageBreath 24s ease-in-out infinite alternate;
+}
+
+.owner-steps__veil {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(46, 8, 24, 0.92), rgba(58, 11, 29, 0.86) 48%, rgba(46, 8, 24, 0.94)),
+    linear-gradient(0deg, rgba(46, 8, 24, 0.6), rgba(46, 8, 24, 0.2));
+}
+
+.owner-steps::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 80% 48%, rgba(143, 39, 87, 0.22), transparent 44%),
+    radial-gradient(ellipse at 12% 100%, rgba(217, 138, 108, 0.12), transparent 38%);
+}
+
+.owner-steps__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: clamp(30px, 5.5vw, 82px);
+  align-items: center;
+}
+
+.owner-steps__heading {
+  max-width: 480px;
+}
+
+.owner-steps__heading > p {
+  max-width: 440px;
+  margin: 0;
+}
+
+.owner-steps__progress {
+  height: 4px;
+  width: min(100%, 310px);
+  margin-top: 28px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 250, 244, 0.16);
+}
+
+.owner-steps__progress span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--rose), var(--salmon));
+  box-shadow: 0 0 14px rgba(242, 164, 141, 0.65);
+  transition: width 0.45s var(--ease-out);
+}
+
+.owner-steps__progress-label {
+  display: block;
+  margin-top: 10px;
+  color: var(--salmon);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.owner-steps__list {
+  position: relative;
+  display: grid;
+  gap: 13px;
+}
+
+.owner-steps__list::before {
+  content: "";
+  position: absolute;
+  top: 34px;
+  bottom: 34px;
+  inset-inline-start: 45px;
+  width: 1px;
+  background: linear-gradient(180deg, rgba(242, 164, 141, 0.45), rgba(242, 164, 141, 0.08));
+  pointer-events: none;
+}
+
+.owner-step-card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 110px;
+  padding: 18px 22px;
+  text-align: start;
+  color: #fff;
+  border: 1px solid rgba(242, 164, 141, 0.18);
+  border-radius: 20px;
+  background:
+    linear-gradient(110deg, rgba(255, 250, 244, 0.095), rgba(255, 250, 244, 0.035)),
+    rgba(58, 11, 29, 0.68);
+  box-shadow: 0 14px 36px rgba(10, 2, 6, 0.22), inset 0 1px 0 rgba(255, 250, 244, 0.08);
+  backdrop-filter: blur(14px);
+  transition:
+    transform 0.3s var(--ease-out),
+    border-color 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.owner-step-card:hover,
+.owner-step-card.is-active {
+  transform: translateY(-3px);
+  border-color: rgba(242, 164, 141, 0.56);
+  background:
+    linear-gradient(110deg, rgba(143, 39, 87, 0.38), rgba(255, 250, 244, 0.06)),
+    rgba(58, 11, 29, 0.78);
+  box-shadow:
+    0 20px 46px rgba(10, 2, 6, 0.3),
+    0 0 26px rgba(143, 39, 87, 0.18),
+    inset 0 1px 0 rgba(255, 250, 244, 0.14);
+}
+
+.owner-step-card__number {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(242, 164, 141, 0.36);
+  border-radius: 50%;
+  color: var(--ivory);
+  background: linear-gradient(145deg, var(--rose), var(--burgundy-2));
+  font-size: 15px;
+  font-weight: 800;
+  transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+}
+
+.owner-step-card.is-active .owner-step-card__number {
+  transform: scale(1.08);
+  background: linear-gradient(145deg, var(--salmon), var(--rose-gold));
+  color: var(--deep-wine);
+  box-shadow: 0 0 0 6px rgba(242, 164, 141, 0.14), 0 0 22px rgba(242, 164, 141, 0.38);
+}
+
+.owner-step-card__copy {
+  display: grid;
+  gap: 5px;
+}
+
+.owner-step-card__copy strong {
+  color: #fff;
+  font-size: 17.5px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.owner-step-card__copy small {
+  color: rgba(248, 233, 221, 0.8);
+  font-size: 13.5px;
+  line-height: 1.65;
+}
+
+.owner-step-card__arrow {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(242, 164, 141, 0.28);
+  border-radius: 50%;
+  color: var(--salmon);
+  font-size: 16px;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.owner-step-card:hover .owner-step-card__arrow,
+.owner-step-card.is-active .owner-step-card__arrow {
+  transform: translateX(3px);
+  background: rgba(255, 250, 244, 0.1);
+}
+
+.owner-steps[dir="rtl"] .owner-step-card:hover .owner-step-card__arrow,
+.owner-steps[dir="rtl"] .owner-step-card.is-active .owner-step-card__arrow {
+  transform: translateX(-3px);
+}
+
+.owner-steps__light-trail {
+  position: absolute;
+  bottom: 10%;
+  inset-inline-start: -12%;
+  width: 44%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(242, 164, 141, 0.65), transparent);
+  box-shadow: 0 0 18px rgba(242, 164, 141, 0.45);
+  animation: trailDrift 7s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes ownerAmbient {
+  from { transform: translate3d(0, 0, 0) scale(0.92); }
+  to { transform: translate3d(56px, -32px, 0) scale(1.1); }
+}
+
+@keyframes garageBreath {
+  from { transform: scale(1.03) translateX(-0.4%); }
+  to { transform: scale(1.08) translateX(0.4%); }
+}
+
+@keyframes trailDrift {
+  from { transform: translateX(-8%); opacity: 0.35; }
+  to { transform: translateX(25%); opacity: 0.88; }
+}
+
+@media (max-width: 1024px) {
+  .owner-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .owner-steps__inner {
+    grid-template-columns: 0.82fr 1.18fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .owner-intro,
+  .owner-steps {
+    padding: 64px 0;
+  }
+  .owner-steps__inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .owner-steps__heading {
+    max-width: 620px;
+  }
+  .owner-steps__progress {
+    margin-top: 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .owner-intro,
+  .owner-steps {
+    padding: 56px 0;
+  }
+  .owner-cards {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .owner-card {
+    min-height: 0;
+    padding: 20px;
+  }
+  .owner-steps__list::before {
+    inset-inline-start: 33px;
+  }
+  .owner-step-card {
+    grid-template-columns: 38px minmax(0, 1fr) 24px;
+    gap: 12px;
+    min-height: 96px;
+    padding: 15px 14px;
+    border-radius: 18px;
+  }
+  .owner-step-card__number {
+    width: 38px;
+    height: 38px;
+    font-size: 13.5px;
+  }
+  .owner-step-card__copy strong {
+    font-size: 15.5px;
+  }
+  .owner-step-card__copy small {
+    font-size: 12.5px;
+  }
+  .owner-step-card__arrow {
+    width: 24px;
+    height: 24px;
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .owner-intro__ambient,
+  .owner-steps__photo,
+  .owner-steps__light-trail {
+    animation: none;
+  }
+}
